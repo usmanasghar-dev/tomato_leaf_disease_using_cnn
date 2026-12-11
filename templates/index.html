@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Tomato Early vs Late Blight Detector</title>
+  <style>
+    body { font-family: Arial, sans-serif; max-width: 580px; margin: 40px auto; padding: 0 16px; }
+    .card { border: 1px solid #dcdcdc; border-radius: 10px; padding: 22px; }
+    button { padding: 10px 18px; margin-top: 12px; cursor: pointer; }
+    .result { margin-top: 20px; padding: 14px; border-radius: 8px; background: #f3f7f4; }
+  </style>
+</head>
+<body>
+  <div class="card">
+    <h2>Tomato Blight Classifier</h2>
+    <p>Upload a tomato leaf image to detect <strong>Early Blight</strong> or <strong>Late Blight</strong>.</p>
+    <form method="POST" action="/predict" enctype="multipart/form-data">
+      <input type="file" name="image" accept="image/*" required />
+      <br />
+      <button type="submit">Predict</button>
+    </form>
+
+    {% if prediction %}
+    <div class="result">
+      <div><strong>Predicted Class:</strong> {{ prediction }}</div>
+      <div><strong>Confidence:</strong> {{ confidence }}%</div>
+    </div>
+    {% endif %}
+  </div>
+</body>
+</html>
