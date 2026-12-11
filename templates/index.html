@@ -10,8 +10,8 @@
   <style>
     :root {
       --bg: #080f0c;
-      --surface: rgba(17, 31, 25, 0.78);
-      --surface-2: rgba(10, 20, 16, 0.85);
+      --surface: rgba(17, 31, 25, 0.82);
+      --surface-2: rgba(10, 20, 16, 0.88);
       --line: rgba(110, 231, 183, 0.16);
       --line-strong: rgba(52, 211, 153, 0.45);
       --emerald: #10b981;
@@ -64,9 +64,9 @@
     }
 
     .brand-mark {
-      width: 42px;
-      height: 42px;
-      border-radius: 13px;
+      width: 44px;
+      height: 44px;
+      border-radius: 14px;
       background: linear-gradient(135deg, #10b981, #047857);
       display: grid;
       place-items: center;
@@ -75,7 +75,7 @@
     }
 
     .brand h1 {
-      font-size: 21px;
+      font-size: 22px;
       font-weight: 800;
       letter-spacing: -0.02em;
     }
@@ -136,16 +136,16 @@
     /* Dropzone */
     .dropzone {
       position: relative;
-      border: 1.5px dashed rgba(110, 231, 183, 0.32);
+      border: 1.5px dashed rgba(110, 231, 183, 0.34);
       background: var(--surface-2);
       border-radius: 16px;
-      min-height: 270px;
+      min-height: 250px;
       display: flex;
       flex-direction: column;
       align-items: center;
       justify-content: center;
       text-align: center;
-      padding: 24px;
+      padding: 22px;
       cursor: pointer;
       transition: 0.22s ease;
     }
@@ -153,7 +153,7 @@
     .dropzone:hover,
     .dropzone.dragover {
       border-color: var(--emerald);
-      background: rgba(16, 185, 129, 0.08);
+      background: rgba(16, 185, 129, 0.09);
     }
 
     .dropzone input[type="file"] {
@@ -188,6 +188,22 @@
       color: var(--muted);
     }
 
+    .quick-tips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 12px;
+    }
+
+    .chip {
+      font-size: 11.5px;
+      color: #cbd5e1;
+      background: rgba(255, 255, 255, 0.04);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      padding: 5px 10px;
+      border-radius: 999px;
+    }
+
     /* Preview */
     .preview-box {
       position: relative;
@@ -196,12 +212,12 @@
       overflow: hidden;
       background: #050a08;
       border: 1px solid var(--line);
-      min-height: 270px;
+      min-height: 250px;
     }
 
     .preview-box img {
       width: 100%;
-      height: 270px;
+      height: 250px;
       object-fit: cover;
       display: block;
     }
@@ -234,7 +250,7 @@
       white-space: nowrap;
       overflow: hidden;
       text-overflow: ellipsis;
-      background: rgba(8, 15, 12, 0.82);
+      background: rgba(8, 15, 12, 0.85);
       border: 1px solid var(--line);
       padding: 5px 10px;
       border-radius: 999px;
@@ -246,7 +262,7 @@
       position: absolute;
       bottom: 10px;
       right: 10px;
-      background: rgba(8, 15, 12, 0.88);
+      background: rgba(8, 15, 12, 0.9);
       color: #fff;
       border: 1px solid var(--line-strong);
       padding: 7px 12px;
@@ -284,7 +300,7 @@
     /* Result Side */
     .placeholder {
       flex: 1;
-      min-height: 310px;
+      min-height: 290px;
       border-radius: 16px;
       border: 1px dashed rgba(148, 163, 184, 0.22);
       background: var(--surface-2);
@@ -296,17 +312,17 @@
       padding: 24px;
       color: var(--muted);
       font-size: 13.5px;
-      line-height: 1.6;
+      line-height: 1.65;
     }
 
     .output {
       display: none;
       flex-direction: column;
-      gap: 18px;
+      gap: 16px;
     }
 
     .outcome-card {
-      padding: 18px;
+      padding: 16px 18px;
       border-radius: 16px;
       background: var(--surface-2);
       border: 1px solid var(--line);
@@ -347,7 +363,7 @@
     }
 
     .outcome-title {
-      font-size: 22px;
+      font-size: 21px;
       font-weight: 800;
       letter-spacing: -0.01em;
     }
@@ -404,7 +420,7 @@
       color: #6ee7b7;
     }
 
-    /* Capabilities Section */
+    /* Info & Repo Sections */
     .info-section {
       margin-top: 22px;
       background: var(--surface);
@@ -473,6 +489,68 @@
       border-radius: 5px;
       font-size: 12px;
     }
+
+    .repo-box {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      background: var(--surface-2);
+      border: 1px solid var(--line);
+      border-radius: 16px;
+      padding: 16px 18px;
+    }
+
+    .repo-meta strong {
+      display: block;
+      font-size: 14.5px;
+      color: #f8fafc;
+      margin-bottom: 3px;
+    }
+
+    .repo-meta span {
+      font-size: 12.5px;
+      color: var(--muted);
+      word-break: break-all;
+    }
+
+    .repo-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .btn-ghost,
+    .btn-link {
+      text-decoration: none;
+      font-size: 13px;
+      font-weight: 700;
+      padding: 10px 14px;
+      border-radius: 11px;
+      cursor: pointer;
+      transition: 0.18s ease;
+    }
+
+    .btn-ghost {
+      background: rgba(255, 255, 255, 0.06);
+      color: var(--text);
+      border: 1px solid var(--line);
+    }
+
+    .btn-ghost:hover {
+      border-color: var(--line-strong);
+    }
+
+    .btn-link {
+      background: var(--emerald-soft);
+      color: #6ee7b7;
+      border: 1px solid var(--line-strong);
+    }
+
+    .btn-link:hover {
+      background: rgba(16, 185, 129, 0.24);
+    }
   </style>
 </head>
 <body>
@@ -482,52 +560,58 @@
         <div class="brand-mark">🍅</div>
         <div>
           <h1>TomatoGuard AI</h1>
-          <p>Early Blight &amp; Late Blight Leaf Classifier</p>
+          <p>Simple &amp; fast tomato leaf blight checker</p>
         </div>
       </div>
-      <div class="pill-tag">ONNX Runtime • Serverless</div>
+      <div class="pill-tag">Early vs. Late Blight • ONNX</div>
     </div>
 
     <div class="workspace">
       <div class="panel">
         <div>
           <div class="panel-header">
-            <span>Input Image</span>
-            <span style="color: var(--muted); font-weight: 500;">JPG / PNG</span>
+            <span>Step 1 • Upload Leaf</span>
+            <span style="color: var(--muted); font-weight: 500;">JPG / PNG / WEBP</span>
           </div>
 
           <div class="dropzone" id="dropzone" style="margin-top: 14px;">
             <input type="file" id="fileInput" accept="image/*" />
             <div class="dz-icon">🌿</div>
-            <strong>Select or drag a tomato leaf photo</strong>
-            <span>Single leaf in clear light gives the sharpest prediction</span>
+            <strong>Drop a tomato leaf photo or tap to choose</strong>
+            <span>Works best with one clear leaf in natural light</span>
           </div>
 
           <div class="preview-box" id="previewBox" style="margin-top: 14px;">
             <img id="previewImg" alt="Uploaded leaf preview" />
             <div class="laser"></div>
             <div class="file-pill" id="fileNamePill">leaf.jpg</div>
-            <button type="button" class="replace-btn" id="replaceBtn">Change</button>
+            <button type="button" class="replace-btn" id="replaceBtn">Change Photo</button>
+          </div>
+
+          <div class="quick-tips">
+            <span class="chip">✓ Single leaf centered</span>
+            <span class="chip">✓ Clear spots visible</span>
+            <span class="chip">✓ Instant probability score</span>
           </div>
         </div>
 
-        <button type="button" class="submit-btn" id="predictBtn" disabled>Predict Disease</button>
+        <button type="button" class="submit-btn" id="predictBtn" disabled>Check Leaf Disease</button>
       </div>
 
       <div class="panel">
         <div class="panel-header">
-          <span>Diagnostic Result</span>
-          <span id="stateLabel" style="color: var(--muted); font-weight: 500;">Idle</span>
+          <span>Step 2 • Result &amp; Care</span>
+          <span id="stateLabel" style="color: var(--muted); font-weight: 500;">Waiting for photo</span>
         </div>
 
         <div class="placeholder" id="placeholder">
-          Upload a tomato leaf image and click <strong>Predict Disease</strong> to see class probabilities and care notes.
+          Select a tomato leaf photo on the left and click <strong>Check Leaf Disease</strong> to see whether it looks like <strong>Early Blight</strong> or <strong>Late Blight</strong>.
         </div>
 
         <div class="output" id="output">
           <div class="outcome-card" id="outcomeCard">
             <div class="outcome-top">
-              <span class="outcome-label">Predicted Class</span>
+              <span class="outcome-label">Detected Condition</span>
               <span class="conf-badge" id="confBadge">0%</span>
             </div>
             <div class="outcome-title" id="predTitle">—</div>
@@ -558,28 +642,55 @@
     <section class="info-section">
       <div class="info-head">
         <div>
-          <div class="info-eyebrow">System Capabilities</div>
-          <h2>What TomatoGuard AI Does</h2>
+          <div class="info-eyebrow">What This Project Does</div>
+          <h2>How TomatoGuard AI Works</h2>
         </div>
-        <span style="font-size: 12px; color: var(--muted);">End-to-End CNN Inference Pipeline</span>
+        <span style="font-size: 12px; color: var(--muted);">Custom CNN + ONNX Runtime</span>
       </div>
 
       <div class="info-grid">
         <div class="info-card">
-          <div class="info-step">01 • Image Preprocessing</div>
-          <p>Converts uploaded leaf images to RGB, resizes them to <strong>224×224</strong>, and applies ImageNet mean &amp; standard deviation normalization.</p>
+          <div class="info-step">01 • Image Prep</div>
+          <p>Resizes your uploaded leaf image to <strong>224×224</strong> RGB and normalizes pixel values before running inference.</p>
         </div>
         <div class="info-card">
-          <div class="info-step">02 • Custom CNN Architecture</div>
-          <p>Uses <strong>TomatoCNN</strong> with three Conv/BatchNorm/ReLU/Pool blocks, <code>AdaptiveAvgPool2d((4, 4))</code>, and a dense classifier head.</p>
+          <div class="info-step">02 • CNN Classification</div>
+          <p>Uses a custom <code>TomatoCNN</code> model trained to separate <strong>Early Blight</strong> and <strong>Late Blight</strong> leaf patterns.</p>
         </div>
         <div class="info-card">
-          <div class="info-step">03 • ONNX Serverless Run</div>
-          <p>Runs <code>tomato_cnn.onnx</code> via <strong>ONNX Runtime</strong> inside Flask on Vercel without heavy PyTorch runtime dependencies.</p>
+          <div class="info-step">03 • Fast ONNX Inference</div>
+          <p>Runs <code>tomato_cnn.onnx</code> with <code>onnxruntime</code> on Flask for quick serverless responses.</p>
         </div>
         <div class="info-card">
-          <div class="info-step">04 • Diagnostic Insights</div>
-          <p>Classifies <strong>Early Blight</strong> vs. <strong>Late Blight</strong> with percentage probabilities, confidence scores, and practical care guidance.</p>
+          <div class="info-step">04 • Actionable Care</div>
+          <p>Shows class confidence percentages along with practical pruning and watering tips for the detected blight.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="info-section">
+      <div class="info-head" style="margin-bottom: 12px;">
+        <div>
+          <div class="info-eyebrow">Source Code</div>
+          <h2>GitHub Repository</h2>
+        </div>
+      </div>
+
+      <div class="repo-box">
+        <div class="repo-meta">
+          <strong>usmanasghar-dev / tomato_leaf_disease_using_cnn</strong>
+          <span id="repoUrlText">https://github.com/usmanasghar-dev/tomato_leaf_disease_using_cnn</span>
+        </div>
+        <div class="repo-actions">
+          <button type="button" class="btn-ghost" id="copyRepoBtn">Copy Link</button>
+          <a
+            class="btn-link"
+            href="https://github.com/usmanasghar-dev/tomato_leaf_disease_using_cnn"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            Open on GitHub ↗
+          </a>
         </div>
       </div>
     </section>
@@ -606,18 +717,21 @@
     const lateBar = document.getElementById("lateBar");
     const careTip = document.getElementById("careTip");
 
+    const copyRepoBtn = document.getElementById("copyRepoBtn");
+    const repoUrlText = document.getElementById("repoUrlText").textContent.trim();
+
     let activeFile = null;
 
     const META = {
       "Tomato___Early_blight": {
         title: "Tomato — Early Blight",
         mode: "early",
-        tip: "<strong>Care tip:</strong> Remove infected lower leaves, water at the base instead of overhead, and apply a recommended fungicide to limit ring lesions."
+        tip: "<strong>Care tip:</strong> Trim spotted lower leaves, avoid wetting foliage when watering, and apply a suitable fungicide to slow ring spots."
       },
       "Tomato___Late_blight": {
         title: "Tomato — Late Blight",
         mode: "late",
-        tip: "<strong>Care tip:</strong> Isolate affected plants quickly—Late Blight spreads fast in damp conditions. Prune damaged foliage and treat promptly."
+        tip: "<strong>Care tip:</strong> Separate infected plants quickly—Late Blight spreads rapidly in cool, damp weather. Remove damaged leaves and treat promptly."
       }
     };
 
@@ -629,7 +743,7 @@
       dropzone.style.display = "none";
       previewBox.style.display = "block";
       predictBtn.disabled = false;
-      stateLabel.textContent = "Ready";
+      stateLabel.textContent = "Photo ready";
     }
 
     fileInput.addEventListener("change", (e) => setFile(e.target.files[0]));
@@ -650,9 +764,9 @@
       if (!activeFile) return;
 
       predictBtn.disabled = true;
-      predictBtn.textContent = "Analyzing...";
+      predictBtn.textContent = "Checking Leaf...";
       previewBox.classList.add("scanning");
-      stateLabel.textContent = "Scanning...";
+      stateLabel.textContent = "Analyzing...";
 
       const formData = new FormData();
       formData.append("file", activeFile);
@@ -665,7 +779,7 @@
         const info = META[data.prediction] || {
           title: data.prediction,
           mode: "",
-          tip: "<strong>Care tip:</strong> Inspect nearby leaves and maintain good airflow around the plant."
+          tip: "<strong>Care tip:</strong> Check nearby leaves and keep airflow around the plant."
         };
 
         const eVal = Number(data.probabilities?.["Tomato___Early_blight"] ?? 0);
@@ -690,7 +804,19 @@
       } finally {
         previewBox.classList.remove("scanning");
         predictBtn.disabled = false;
-        predictBtn.textContent = "Predict Disease";
+        predictBtn.textContent = "Check Leaf Disease";
+      }
+    });
+
+    copyRepoBtn.addEventListener("click", async () => {
+      try {
+        await navigator.clipboard.writeText(repoUrlText);
+        copyRepoBtn.textContent = "Copied!";
+        setTimeout(() => {
+          copyRepoBtn.textContent = "Copy Link";
+        }, 1800);
+      } catch (_) {
+        copyRepoBtn.textContent = "Copy failed";
       }
     });
   </script>
