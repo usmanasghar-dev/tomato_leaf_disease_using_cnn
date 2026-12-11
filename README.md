@@ -4,7 +4,7 @@ This repository implements and deploys a custom Convolutional Neural Network (`T
 
 - **Author:** Muhammad Usman Asghar (M Usman Asghar) — Roll No: `235`
 - **Repository:** `https://github.com/usmanasghar-dev/tomato_leaf_disease_using_cnn`[cite: 3, 4]
-- **Dataset:** `[https://drive.google.com/drive/folders/1-x8vfRKXtJnwJWBWY_t7MNkAN8a4Zl99?usp=sharing]`
+- **Dataset:** https://drive.google.com/drive/folders/1-x8vfRKXtJnwJWBWY_t7MNkAN8a4Zl99?usp=sharing
 - **Live Demo (Vercel):** `[Insert Live Vercel URL]`
 
 ## Project Structure
