@@ -403,6 +403,76 @@
     .tip strong {
       color: #6ee7b7;
     }
+
+    /* Capabilities Section */
+    .info-section {
+      margin-top: 22px;
+      background: var(--surface);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      border: 1px solid var(--line);
+      border-radius: 22px;
+      padding: 24px;
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.35);
+    }
+
+    .info-head {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 16px;
+    }
+
+    .info-eyebrow {
+      font-size: 11.5px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: #6ee7b7;
+      margin-bottom: 4px;
+    }
+
+    .info-head h2 {
+      font-size: 19px;
+      font-weight: 800;
+      letter-spacing: -0.01em;
+    }
+
+    .info-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(205px, 1fr));
+      gap: 14px;
+    }
+
+    .info-card {
+      background: var(--surface-2);
+      border: 1px solid var(--line);
+      border-radius: 16px;
+      padding: 16px;
+    }
+
+    .info-step {
+      font-size: 12px;
+      font-weight: 700;
+      color: #34d399;
+      margin-bottom: 6px;
+    }
+
+    .info-card p {
+      font-size: 13px;
+      line-height: 1.55;
+      color: #cbd5e1;
+    }
+
+    code {
+      background: rgba(16, 185, 129, 0.12);
+      color: #a7f3d0;
+      padding: 1px 5px;
+      border-radius: 5px;
+      font-size: 12px;
+    }
   </style>
 </head>
 <body>
@@ -484,6 +554,35 @@
         </div>
       </div>
     </div>
+
+    <section class="info-section">
+      <div class="info-head">
+        <div>
+          <div class="info-eyebrow">System Capabilities</div>
+          <h2>What TomatoGuard AI Does</h2>
+        </div>
+        <span style="font-size: 12px; color: var(--muted);">End-to-End CNN Inference Pipeline</span>
+      </div>
+
+      <div class="info-grid">
+        <div class="info-card">
+          <div class="info-step">01 • Image Preprocessing</div>
+          <p>Converts uploaded leaf images to RGB, resizes them to <strong>224×224</strong>, and applies ImageNet mean &amp; standard deviation normalization.</p>
+        </div>
+        <div class="info-card">
+          <div class="info-step">02 • Custom CNN Architecture</div>
+          <p>Uses <strong>TomatoCNN</strong> with three Conv/BatchNorm/ReLU/Pool blocks, <code>AdaptiveAvgPool2d((4, 4))</code>, and a dense classifier head.</p>
+        </div>
+        <div class="info-card">
+          <div class="info-step">03 • ONNX Serverless Run</div>
+          <p>Runs <code>tomato_cnn.onnx</code> via <strong>ONNX Runtime</strong> inside Flask on Vercel without heavy PyTorch runtime dependencies.</p>
+        </div>
+        <div class="info-card">
+          <div class="info-step">04 • Diagnostic Insights</div>
+          <p>Classifies <strong>Early Blight</strong> vs. <strong>Late Blight</strong> with percentage probabilities, confidence scores, and practical care guidance.</p>
+        </div>
+      </div>
+    </section>
   </div>
 
   <script>
