@@ -534,58 +534,66 @@
       font-size: 12px;
     }
 
-    .repo-bar {
+    .links-list {
+      background: var(--soft);
+      border: 1px solid var(--line);
+      border-radius: 18px;
+      padding: 6px 18px;
+    }
+
+    .link-row {
       display: flex;
       flex-wrap: wrap;
       align-items: center;
       justify-content: space-between;
-      gap: 14px;
-      background: var(--soft);
-      border: 1px solid var(--line);
-      border-radius: 18px;
-      padding: 16px 18px;
+      gap: 12px;
+      padding: 14px 0;
+      border-bottom: 1px solid var(--line);
     }
 
-    .repo-info strong {
+    .link-row:last-child {
+      border-bottom: none;
+    }
+
+    .link-info strong {
       display: block;
       font-size: 14.5px;
       font-weight: 800;
       margin-bottom: 3px;
     }
 
-    .repo-info span {
+    .link-info span {
       font-size: 12.5px;
       color: var(--muted);
       word-break: break-all;
     }
 
-    .repo-btns {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 10px;
-    }
-
-    .copy-btn,
-    .gh-btn {
+    .link-btn {
       font-size: 13px;
       font-weight: 700;
-      padding: 10px 15px;
+      padding: 9px 15px;
       border-radius: 999px;
       text-decoration: none;
-      cursor: pointer;
-      transition: 0.18s ease;
-    }
-
-    .copy-btn {
       background: #ffffff;
       color: var(--text);
       border: 1px solid var(--line-strong);
+      transition: 0.18s ease;
     }
 
-    .gh-btn {
+    .link-btn:hover {
+      border-color: var(--terracotta);
+      color: var(--terracotta-dark);
+    }
+
+    .link-btn.primary {
       background: var(--forest);
       color: #ffffff;
-      border: 1px solid var(--forest);
+      border-color: var(--forest);
+    }
+
+    .link-btn.primary:hover {
+      opacity: 0.92;
+      color: #ffffff;
     }
   </style>
 </head>
@@ -710,25 +718,54 @@
     <section class="section-card">
       <div class="section-title-row" style="margin-bottom: 12px;">
         <div>
-          <div class="section-kicker">Source &amp; Code</div>
-          <h2>GitHub Repository</h2>
+          <div class="section-kicker">Project Resources</div>
+          <h2>All Links</h2>
         </div>
       </div>
 
-      <div class="repo-bar">
-        <div class="repo-info">
-          <strong>usmanasghar-dev / tomato_leaf_disease_using_cnn</strong>
-          <span id="repoUrl">https://github.com/usmanasghar-dev/tomato_leaf_disease_using_cnn</span>
-        </div>
-        <div class="repo-btns">
-          <button type="button" class="copy-btn" id="copyBtn">Copy Link</button>
+      <div class="links-list">
+        <div class="link-row">
+          <div class="link-info">
+            <strong>GitHub Repository</strong>
+            <span>https://github.com/usmanasghar-dev/tomato_leaf_disease_using_cnn</span>
+          </div>
           <a
-            class="gh-btn"
+            class="link-btn primary"
             href="https://github.com/usmanasghar-dev/tomato_leaf_disease_using_cnn"
             target="_blank"
             rel="noopener noreferrer"
           >
-            View Repository ↗
+            Open Repository ↗
+          </a>
+        </div>
+
+        <div class="link-row">
+          <div class="link-info">
+            <strong>Project Report</strong>
+            <span>Tomato Leaf Disease Detection Report</span>
+          </div>
+          <a
+            class="link-btn"
+            href="https://docs.google.com/document/d/13NM-bqA7_DuoyRRls620QZGy51TXD1KIyPLHGmGK548/edit?usp=drivesdk&ouid=103987456726980372890"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            Open Report ↗
+          </a>
+        </div>
+
+        <div class="link-row">
+          <div class="link-info">
+            <strong>Dataset Link</strong>
+            <span>https://drive.google.com/drive/folders/1-x8vfRKXtJnwJWBWY_t7MNkAN8a4Zl99?usp=sharing</span>
+          </div>
+          <a
+            class="link-btn"
+            href="https://drive.google.com/drive/folders/1-x8vfRKXtJnwJWBWY_t7MNkAN8a4Zl99?usp=sharing"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            Open Dataset ↗
           </a>
         </div>
       </div>
@@ -755,9 +792,6 @@
     const earlyBar = document.getElementById("earlyBar");
     const lateBar = document.getElementById("lateBar");
     const careBox = document.getElementById("careBox");
-
-    const copyBtn = document.getElementById("copyBtn");
-    const repoUrl = document.getElementById("repoUrl").textContent.trim();
 
     let currentFile = null;
 
@@ -844,18 +878,6 @@
         previewBox.classList.remove("scanning");
         predictBtn.disabled = false;
         predictBtn.textContent = "Analyze Leaf Disease";
-      }
-    });
-
-    copyBtn.addEventListener("click", async () => {
-      try {
-        await navigator.clipboard.writeText(repoUrl);
-        copyBtn.textContent = "Copied!";
-        setTimeout(() => {
-          copyBtn.textContent = "Copy Link";
-        }, 1800);
-      } catch (_) {
-        copyBtn.textContent = "Copy failed";
       }
     });
   </script>
