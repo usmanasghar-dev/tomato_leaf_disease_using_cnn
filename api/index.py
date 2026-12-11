@@ -1,67 +1,75 @@
 import os
-import torch
-import torch.nn as nn
-from torchvision import models, transforms
+from io import BytesIO
+from flask import Flask, request, jsonify, render_template
+import numpy as np
 from PIL import Image
-from flask import Flask, request, render_template
+import onnxruntime as ort
+
+app = Flask(__name__, template_folder="../templates", static_folder="../static")
 
 BASE_DIR = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-WEIGHTS_PATH = os.path.join(BASE_DIR, "weights", "tomato_cnn_weights.pth")
-TEMPLATES_DIR = os.path.join(BASE_DIR, "templates")
+ONNX_PATH = os.path.join(BASE_DIR, "tomato_cnn.onnx")
 
-app = Flask(__name__, template_folder=TEMPLATES_DIR)
+CLASS_NAMES = [
+    "Tomato___Early_blight",
+    "Tomato___Late_blight",
+]
 
-CLASS_NAMES = ["Tomato___Early_blight", "Tomato___Late_blight"]
-DEVICE = torch.device("cpu")
+IMG_SIZE = 224
+MEAN = np.array([0.485, 0.456, 0.406], dtype=np.float32).reshape(1, 3, 1, 1)
+STD = np.array([0.229, 0.224, 0.225], dtype=np.float32).reshape(1, 3, 1, 1)
 
-transform = transforms.Compose([
-    transforms.Resize((224, 224)),
-    transforms.ToTensor(),
-    transforms.Normalize(mean=[0.485, 0.456, 0.406], std=[0.229, 0.224, 0.225]),
-])
+session = ort.InferenceSession(ONNX_PATH, providers=["CPUExecutionProvider"])
+input_name = session.get_inputs()[0].name
+output_name = session.get_outputs()[0].name
 
-def build_model(num_classes=2):
-    model = models.resnet18(weights=None)
-    model.fc = nn.Linear(model.fc.in_features, num_classes)
-    return model
 
-_model = None
+def preprocess_image(file_storage) -> np.ndarray:
+    img = Image.open(BytesIO(file_storage.read())).convert("RGB")
+    img = img.resize((IMG_SIZE, IMG_SIZE), Image.Resampling.BILINEAR)
+    arr = np.asarray(img, dtype=np.float32) / 255.0
+    arr = np.transpose(arr, (2, 0, 1))[None, ...]  # (1, 3, 224, 224)
+    return (arr - MEAN) / STD
 
-def get_model():
-    global _model
-    if _model is None:
-        m = build_model(num_classes=len(CLASS_NAMES))
-        state_dict = torch.load(WEIGHTS_PATH, map_location=DEVICE)
-        if isinstance(state_dict, dict) and "state_dict" in state_dict:
-            state_dict = state_dict["state_dict"]
-        m.load_state_dict(state_dict)
-        m.to(DEVICE)
-        m.eval()
-        _model = m
-    return _model
 
-@app.route("/", methods=["GET"])
-def home():
-    return render_template("index.html")
+def softmax(logits: np.ndarray) -> np.ndarray:
+    shifted = logits - np.max(logits, axis=-1, keepdims=True)
+    exp_vals = np.exp(shifted)
+    return exp_vals / np.sum(exp_vals, axis=-1, keepdims=True)
+
+
+@app.route("/")
+def index():
+    try:
+        return render_template("index.html")
+    except Exception:
+        return "Tomato Disease Detection API is running."
+
 
 @app.route("/predict", methods=["POST"])
 def predict():
-    file = request.files.get("image")
-    if not file or file.filename == "":
-        return render_template("index.html", prediction="Please choose an image", confidence=0)
+    file = request.files.get("file") or request.files.get("image")
+    if file is None:
+        return jsonify({"error": "No image file provided."}), 400
 
-    img = Image.open(file.stream).convert("RGB")
-    tensor = transform(img).unsqueeze(0).to(DEVICE)
+    if not file.filename:
+        return jsonify({"error": "Empty filename."}), 400
 
-    model = get_model()
-    with torch.no_grad():
-        logits = model(tensor)
-        probs = torch.softmax(logits, dim=1)[0]
-        idx = int(torch.argmax(probs).item())
-        conf = float(probs[idx].item()) * 100.0
+    try:
+        x = preprocess_image(file)
+        logits = session.run([output_name], {input_name: x})[0]
+        probs = softmax(logits)[0]
 
-    return render_template(
-        "index.html",
-        prediction=CLASS_NAMES[idx],
-        confidence=round(conf, 2)
-    )
+        pred_idx = int(np.argmax(probs))
+        confidence = float(probs[pred_idx] * 100.0)
+
+        return jsonify({
+            "prediction": CLASS_NAMES[pred_idx],
+            "confidence": round(confidence, 2),
+            "probabilities": {
+                CLASS_NAMES[i]: round(float(probs[i] * 100.0), 2)
+                for i in range(len(CLASS_NAMES))
+            },
+        })
+    except Exception as e:
+        return jsonify({"error": str(e)}), 500
