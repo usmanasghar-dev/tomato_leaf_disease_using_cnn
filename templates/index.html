@@ -3,125 +3,595 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Tomato Leaf Disease Detection</title>
+  <title>TomatoGuard AI — Leaf Blight Diagnostics</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
   <style>
-    body {
-      font-family: Arial, sans-serif;
-      background: #f4f7f5;
-      color: #1f2933;
+    :root {
+      --bg: #080f0c;
+      --surface: rgba(17, 31, 25, 0.78);
+      --surface-2: rgba(10, 20, 16, 0.85);
+      --line: rgba(110, 231, 183, 0.16);
+      --line-strong: rgba(52, 211, 153, 0.45);
+      --emerald: #10b981;
+      --emerald-soft: rgba(16, 185, 129, 0.14);
+      --amber: #f59e0b;
+      --rose: #f43f5e;
+      --text: #f0fdf4;
+      --muted: #94a3b8;
+    }
+
+    * {
+      box-sizing: border-box;
       margin: 0;
-      padding: 40px 16px;
+      padding: 0;
+    }
+
+    body {
+      font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+      background:
+        radial-gradient(ellipse 70% 45% at 15% 10%, rgba(16, 185, 129, 0.18), transparent 60%),
+        radial-gradient(ellipse 60% 50% at 88% 88%, rgba(20, 184, 166, 0.12), transparent 60%),
+        var(--bg);
+      color: var(--text);
+      min-height: 100vh;
+      padding: 36px 18px;
       display: flex;
+      align-items: center;
       justify-content: center;
     }
-    .card {
-      background: #ffffff;
-      max-width: 480px;
+
+    .app {
       width: 100%;
-      padding: 28px;
-      border-radius: 12px;
-      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.08);
+      max-width: 960px;
     }
-    h1 {
-      margin-top: 0;
-      font-size: 22px;
-      color: #1b5e20;
+
+    /* Top Bar */
+    .topbar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 24px;
     }
-    p {
-      color: #52606d;
-      font-size: 14px;
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
     }
-    input[type="file"] {
-      width: 100%;
-      margin: 14px 0;
+
+    .brand-mark {
+      width: 42px;
+      height: 42px;
+      border-radius: 13px;
+      background: linear-gradient(135deg, #10b981, #047857);
+      display: grid;
+      place-items: center;
+      box-shadow: 0 10px 25px rgba(16, 185, 129, 0.3);
+      font-size: 20px;
     }
-    button {
-      width: 100%;
-      padding: 12px;
-      background: #2e7d32;
-      color: #fff;
-      border: none;
-      border-radius: 8px;
-      font-size: 15px;
+
+    .brand h1 {
+      font-size: 21px;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+    }
+
+    .brand p {
+      font-size: 13px;
+      color: var(--muted);
+    }
+
+    .pill-tag {
+      font-size: 12px;
+      font-weight: 600;
+      color: #6ee7b7;
+      background: var(--emerald-soft);
+      border: 1px solid var(--line);
+      padding: 7px 14px;
+      border-radius: 999px;
+    }
+
+    /* Main Grid */
+    .workspace {
+      display: grid;
+      grid-template-columns: 1.05fr 0.95fr;
+      gap: 22px;
+    }
+
+    @media (max-width: 800px) {
+      .workspace {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .panel {
+      background: var(--surface);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      border: 1px solid var(--line);
+      border-radius: 22px;
+      padding: 24px;
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.45);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 18px;
+    }
+
+    .panel-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 12px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: #6ee7b7;
+    }
+
+    /* Dropzone */
+    .dropzone {
+      position: relative;
+      border: 1.5px dashed rgba(110, 231, 183, 0.32);
+      background: var(--surface-2);
+      border-radius: 16px;
+      min-height: 270px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 24px;
+      cursor: pointer;
+      transition: 0.22s ease;
+    }
+
+    .dropzone:hover,
+    .dropzone.dragover {
+      border-color: var(--emerald);
+      background: rgba(16, 185, 129, 0.08);
+    }
+
+    .dropzone input[type="file"] {
+      position: absolute;
+      inset: 0;
+      opacity: 0;
       cursor: pointer;
     }
-    button:hover {
-      background: #1b5e20;
+
+    .dz-icon {
+      width: 54px;
+      height: 54px;
+      border-radius: 16px;
+      background: var(--emerald-soft);
+      border: 1px solid var(--line);
+      display: grid;
+      place-items: center;
+      color: #34d399;
+      margin-bottom: 14px;
+      font-size: 22px;
     }
-    .preview {
-      margin-top: 16px;
+
+    .dropzone strong {
+      font-size: 15px;
+      font-weight: 700;
+      margin-bottom: 6px;
+      display: block;
+    }
+
+    .dropzone span {
+      font-size: 12.5px;
+      color: var(--muted);
+    }
+
+    /* Preview */
+    .preview-box {
+      position: relative;
+      display: none;
+      border-radius: 16px;
+      overflow: hidden;
+      background: #050a08;
+      border: 1px solid var(--line);
+      min-height: 270px;
+    }
+
+    .preview-box img {
+      width: 100%;
+      height: 270px;
+      object-fit: cover;
+      display: block;
+    }
+
+    .laser {
+      display: none;
+      position: absolute;
+      left: 0;
+      right: 0;
+      height: 3px;
+      background: linear-gradient(90deg, transparent, #34d399, transparent);
+      box-shadow: 0 0 18px #10b981;
+      animation: sweep 1.5s ease-in-out infinite;
+    }
+
+    .preview-box.scanning .laser {
+      display: block;
+    }
+
+    @keyframes sweep {
+      0%, 100% { top: 4%; }
+      50% { top: 96%; }
+    }
+
+    .file-pill {
+      position: absolute;
+      top: 10px;
+      left: 10px;
+      max-width: 68%;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      background: rgba(8, 15, 12, 0.82);
+      border: 1px solid var(--line);
+      padding: 5px 10px;
+      border-radius: 999px;
+      font-size: 11.5px;
+      color: #e2e8f0;
+    }
+
+    .replace-btn {
+      position: absolute;
+      bottom: 10px;
+      right: 10px;
+      background: rgba(8, 15, 12, 0.88);
+      color: #fff;
+      border: 1px solid var(--line-strong);
+      padding: 7px 12px;
+      border-radius: 10px;
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .submit-btn {
+      width: 100%;
+      padding: 14px 18px;
+      border: none;
+      border-radius: 14px;
+      background: linear-gradient(135deg, #10b981, #059669);
+      color: #04130d;
+      font-size: 15px;
+      font-weight: 800;
+      cursor: pointer;
+      box-shadow: 0 10px 28px rgba(16, 185, 129, 0.32);
+      transition: transform 0.18s ease, box-shadow 0.18s ease;
+    }
+
+    .submit-btn:hover:not(:disabled) {
+      transform: translateY(-1px);
+      box-shadow: 0 14px 34px rgba(16, 185, 129, 0.45);
+    }
+
+    .submit-btn:disabled {
+      opacity: 0.45;
+      cursor: not-allowed;
+      box-shadow: none;
+    }
+
+    /* Result Side */
+    .placeholder {
+      flex: 1;
+      min-height: 310px;
+      border-radius: 16px;
+      border: 1px dashed rgba(148, 163, 184, 0.22);
+      background: var(--surface-2);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
       text-align: center;
+      padding: 24px;
+      color: var(--muted);
+      font-size: 13.5px;
+      line-height: 1.6;
     }
-    .preview img {
-      max-width: 100%;
-      max-height: 240px;
-      border-radius: 8px;
+
+    .output {
       display: none;
+      flex-direction: column;
+      gap: 18px;
     }
-    .result {
-      margin-top: 18px;
-      padding: 14px;
-      border-radius: 8px;
-      background: #eef6ef;
-      display: none;
+
+    .outcome-card {
+      padding: 18px;
+      border-radius: 16px;
+      background: var(--surface-2);
+      border: 1px solid var(--line);
+    }
+
+    .outcome-card.early {
+      border-color: rgba(245, 158, 11, 0.45);
+      background: rgba(245, 158, 11, 0.08);
+    }
+
+    .outcome-card.late {
+      border-color: rgba(244, 63, 94, 0.45);
+      background: rgba(244, 63, 94, 0.08);
+    }
+
+    .outcome-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 6px;
+    }
+
+    .outcome-label {
+      font-size: 11.5px;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--muted);
+    }
+
+    .conf-badge {
+      font-size: 12.5px;
+      font-weight: 700;
+      padding: 4px 11px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.1);
+      color: #fff;
+    }
+
+    .outcome-title {
+      font-size: 22px;
+      font-weight: 800;
+      letter-spacing: -0.01em;
+    }
+
+    .metric {
+      margin-bottom: 12px;
+    }
+
+    .metric:last-child {
+      margin-bottom: 0;
+    }
+
+    .metric-head {
+      display: flex;
+      justify-content: space-between;
+      font-size: 13px;
+      font-weight: 600;
+      margin-bottom: 6px;
+    }
+
+    .track {
+      height: 10px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.08);
+      overflow: hidden;
+    }
+
+    .fill {
+      height: 100%;
+      width: 0%;
+      border-radius: 999px;
+      transition: width 0.55s ease;
+    }
+
+    .fill-early {
+      background: linear-gradient(90deg, #d97706, #fbbf24);
+    }
+
+    .fill-late {
+      background: linear-gradient(90deg, #e11d48, #fb7185);
+    }
+
+    .tip {
+      padding: 14px 16px;
+      border-radius: 14px;
+      background: var(--surface-2);
+      border: 1px solid var(--line);
+      font-size: 13px;
+      line-height: 1.55;
+      color: #cbd5e1;
+    }
+
+    .tip strong {
+      color: #6ee7b7;
     }
   </style>
 </head>
 <body>
-  <div class="card">
-    <h1>Tomato Disease Detection</h1>
-    <p>Upload a tomato leaf image to classify Early Blight or Late Blight.</p>
-
-    <form id="predictForm">
-      <input type="file" id="imageInput" name="file" accept="image/*" required />
-      <button type="submit">Predict Disease</button>
-    </form>
-
-    <div class="preview">
-      <img id="previewImg" alt="Leaf preview" />
+  <div class="app">
+    <div class="topbar">
+      <div class="brand">
+        <div class="brand-mark">🍅</div>
+        <div>
+          <h1>TomatoGuard AI</h1>
+          <p>Early Blight &amp; Late Blight Leaf Classifier</p>
+        </div>
+      </div>
+      <div class="pill-tag">ONNX Runtime • Serverless</div>
     </div>
 
-    <div class="result" id="resultBox"></div>
+    <div class="workspace">
+      <div class="panel">
+        <div>
+          <div class="panel-header">
+            <span>Input Image</span>
+            <span style="color: var(--muted); font-weight: 500;">JPG / PNG</span>
+          </div>
+
+          <div class="dropzone" id="dropzone" style="margin-top: 14px;">
+            <input type="file" id="fileInput" accept="image/*" />
+            <div class="dz-icon">🌿</div>
+            <strong>Select or drag a tomato leaf photo</strong>
+            <span>Single leaf in clear light gives the sharpest prediction</span>
+          </div>
+
+          <div class="preview-box" id="previewBox" style="margin-top: 14px;">
+            <img id="previewImg" alt="Uploaded leaf preview" />
+            <div class="laser"></div>
+            <div class="file-pill" id="fileNamePill">leaf.jpg</div>
+            <button type="button" class="replace-btn" id="replaceBtn">Change</button>
+          </div>
+        </div>
+
+        <button type="button" class="submit-btn" id="predictBtn" disabled>Predict Disease</button>
+      </div>
+
+      <div class="panel">
+        <div class="panel-header">
+          <span>Diagnostic Result</span>
+          <span id="stateLabel" style="color: var(--muted); font-weight: 500;">Idle</span>
+        </div>
+
+        <div class="placeholder" id="placeholder">
+          Upload a tomato leaf image and click <strong>Predict Disease</strong> to see class probabilities and care notes.
+        </div>
+
+        <div class="output" id="output">
+          <div class="outcome-card" id="outcomeCard">
+            <div class="outcome-top">
+              <span class="outcome-label">Predicted Class</span>
+              <span class="conf-badge" id="confBadge">0%</span>
+            </div>
+            <div class="outcome-title" id="predTitle">—</div>
+          </div>
+
+          <div class="outcome-card">
+            <div class="metric">
+              <div class="metric-head">
+                <span>Early Blight</span>
+                <span id="earlyText">0%</span>
+              </div>
+              <div class="track"><div class="fill fill-early" id="earlyBar"></div></div>
+            </div>
+            <div class="metric">
+              <div class="metric-head">
+                <span>Late Blight</span>
+                <span id="lateText">0%</span>
+              </div>
+              <div class="track"><div class="fill fill-late" id="lateBar"></div></div>
+            </div>
+          </div>
+
+          <div class="tip" id="careTip"></div>
+        </div>
+      </div>
+    </div>
   </div>
 
   <script>
-    const form = document.getElementById("predictForm");
-    const input = document.getElementById("imageInput");
+    const dropzone = document.getElementById("dropzone");
+    const fileInput = document.getElementById("fileInput");
+    const previewBox = document.getElementById("previewBox");
     const previewImg = document.getElementById("previewImg");
-    const resultBox = document.getElementById("resultBox");
+    const fileNamePill = document.getElementById("fileNamePill");
+    const replaceBtn = document.getElementById("replaceBtn");
+    const predictBtn = document.getElementById("predictBtn");
 
-    input.addEventListener("change", () => {
-      const file = input.files[0];
+    const placeholder = document.getElementById("placeholder");
+    const output = document.getElementById("output");
+    const stateLabel = document.getElementById("stateLabel");
+    const outcomeCard = document.getElementById("outcomeCard");
+    const predTitle = document.getElementById("predTitle");
+    const confBadge = document.getElementById("confBadge");
+    const earlyText = document.getElementById("earlyText");
+    const lateText = document.getElementById("lateText");
+    const earlyBar = document.getElementById("earlyBar");
+    const lateBar = document.getElementById("lateBar");
+    const careTip = document.getElementById("careTip");
+
+    let activeFile = null;
+
+    const META = {
+      "Tomato___Early_blight": {
+        title: "Tomato — Early Blight",
+        mode: "early",
+        tip: "<strong>Care tip:</strong> Remove infected lower leaves, water at the base instead of overhead, and apply a recommended fungicide to limit ring lesions."
+      },
+      "Tomato___Late_blight": {
+        title: "Tomato — Late Blight",
+        mode: "late",
+        tip: "<strong>Care tip:</strong> Isolate affected plants quickly—Late Blight spreads fast in damp conditions. Prune damaged foliage and treat promptly."
+      }
+    };
+
+    function setFile(file) {
       if (!file) return;
+      activeFile = file;
       previewImg.src = URL.createObjectURL(file);
-      previewImg.style.display = "inline-block";
+      fileNamePill.textContent = file.name;
+      dropzone.style.display = "none";
+      previewBox.style.display = "block";
+      predictBtn.disabled = false;
+      stateLabel.textContent = "Ready";
+    }
+
+    fileInput.addEventListener("change", (e) => setFile(e.target.files[0]));
+    replaceBtn.addEventListener("click", () => fileInput.click());
+
+    dropzone.addEventListener("dragover", (e) => {
+      e.preventDefault();
+      dropzone.classList.add("dragover");
+    });
+    dropzone.addEventListener("dragleave", () => dropzone.classList.remove("dragover"));
+    dropzone.addEventListener("drop", (e) => {
+      e.preventDefault();
+      dropzone.classList.remove("dragover");
+      if (e.dataTransfer.files[0]) setFile(e.dataTransfer.files[0]);
     });
 
-    form.addEventListener("submit", async (e) => {
-      e.preventDefault();
-      const file = input.files[0];
-      if (!file) return;
+    predictBtn.addEventListener("click", async () => {
+      if (!activeFile) return;
+
+      predictBtn.disabled = true;
+      predictBtn.textContent = "Analyzing...";
+      previewBox.classList.add("scanning");
+      stateLabel.textContent = "Scanning...";
 
       const formData = new FormData();
-      formData.append("file", file);
-
-      resultBox.style.display = "block";
-      resultBox.innerHTML = "Analyzing image...";
+      formData.append("file", activeFile);
 
       try {
         const res = await fetch("/predict", { method: "POST", body: formData });
         const data = await res.json();
-        if (!res.ok) {
-          resultBox.innerHTML = `<strong>Error:</strong> ${data.error || "Prediction failed"}`;
-          return;
-        }
-        resultBox.innerHTML = `
-          <strong>Prediction:</strong> ${data.prediction}<br/>
-          <strong>Confidence:</strong> ${data.confidence}%<br/>
-          <small>Early Blight: ${data.probabilities["Tomato___Early_blight"]}% | Late Blight: ${data.probabilities["Tomato___Late_blight"]}%</small>
-        `;
+        if (!res.ok) throw new Error(data.error || "Prediction failed");
+
+        const info = META[data.prediction] || {
+          title: data.prediction,
+          mode: "",
+          tip: "<strong>Care tip:</strong> Inspect nearby leaves and maintain good airflow around the plant."
+        };
+
+        const eVal = Number(data.probabilities?.["Tomato___Early_blight"] ?? 0);
+        const lVal = Number(data.probabilities?.["Tomato___Late_blight"] ?? 0);
+
+        outcomeCard.className = `outcome-card ${info.mode}`;
+        predTitle.textContent = info.title;
+        confBadge.textContent = `${data.confidence}% Confidence`;
+
+        earlyText.textContent = `${eVal}%`;
+        lateText.textContent = `${lVal}%`;
+        earlyBar.style.width = `${Math.min(100, Math.max(0, eVal))}%`;
+        lateBar.style.width = `${Math.min(100, Math.max(0, lVal))}%`;
+        careTip.innerHTML = info.tip;
+
+        placeholder.style.display = "none";
+        output.style.display = "flex";
+        stateLabel.textContent = "Done";
       } catch (err) {
-        resultBox.innerHTML = `<strong>Error:</strong> ${err.message}`;
+        stateLabel.textContent = "Error";
+        alert(err.message);
+      } finally {
+        previewBox.classList.remove("scanning");
+        predictBtn.disabled = false;
+        predictBtn.textContent = "Predict Disease";
       }
     });
   </script>
