@@ -3,30 +3,127 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Tomato Early vs Late Blight Detector</title>
+  <title>Tomato Leaf Disease Detection</title>
   <style>
-    body { font-family: Arial, sans-serif; max-width: 580px; margin: 40px auto; padding: 0 16px; }
-    .card { border: 1px solid #dcdcdc; border-radius: 10px; padding: 22px; }
-    button { padding: 10px 18px; margin-top: 12px; cursor: pointer; }
-    .result { margin-top: 20px; padding: 14px; border-radius: 8px; background: #f3f7f4; }
+    body {
+      font-family: Arial, sans-serif;
+      background: #f4f7f5;
+      color: #1f2933;
+      margin: 0;
+      padding: 40px 16px;
+      display: flex;
+      justify-content: center;
+    }
+    .card {
+      background: #ffffff;
+      max-width: 480px;
+      width: 100%;
+      padding: 28px;
+      border-radius: 12px;
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.08);
+    }
+    h1 {
+      margin-top: 0;
+      font-size: 22px;
+      color: #1b5e20;
+    }
+    p {
+      color: #52606d;
+      font-size: 14px;
+    }
+    input[type="file"] {
+      width: 100%;
+      margin: 14px 0;
+    }
+    button {
+      width: 100%;
+      padding: 12px;
+      background: #2e7d32;
+      color: #fff;
+      border: none;
+      border-radius: 8px;
+      font-size: 15px;
+      cursor: pointer;
+    }
+    button:hover {
+      background: #1b5e20;
+    }
+    .preview {
+      margin-top: 16px;
+      text-align: center;
+    }
+    .preview img {
+      max-width: 100%;
+      max-height: 240px;
+      border-radius: 8px;
+      display: none;
+    }
+    .result {
+      margin-top: 18px;
+      padding: 14px;
+      border-radius: 8px;
+      background: #eef6ef;
+      display: none;
+    }
   </style>
 </head>
 <body>
   <div class="card">
-    <h2>Tomato Blight Classifier</h2>
-    <p>Upload a tomato leaf image to detect <strong>Early Blight</strong> or <strong>Late Blight</strong>.</p>
-    <form method="POST" action="/predict" enctype="multipart/form-data">
-      <input type="file" name="image" accept="image/*" required />
-      <br />
-      <button type="submit">Predict</button>
+    <h1>Tomato Disease Detection</h1>
+    <p>Upload a tomato leaf image to classify Early Blight or Late Blight.</p>
+
+    <form id="predictForm">
+      <input type="file" id="imageInput" name="file" accept="image/*" required />
+      <button type="submit">Predict Disease</button>
     </form>
 
-    {% if prediction %}
-    <div class="result">
-      <div><strong>Predicted Class:</strong> {{ prediction }}</div>
-      <div><strong>Confidence:</strong> {{ confidence }}%</div>
+    <div class="preview">
+      <img id="previewImg" alt="Leaf preview" />
     </div>
-    {% endif %}
+
+    <div class="result" id="resultBox"></div>
   </div>
+
+  <script>
+    const form = document.getElementById("predictForm");
+    const input = document.getElementById("imageInput");
+    const previewImg = document.getElementById("previewImg");
+    const resultBox = document.getElementById("resultBox");
+
+    input.addEventListener("change", () => {
+      const file = input.files[0];
+      if (!file) return;
+      previewImg.src = URL.createObjectURL(file);
+      previewImg.style.display = "inline-block";
+    });
+
+    form.addEventListener("submit", async (e) => {
+      e.preventDefault();
+      const file = input.files[0];
+      if (!file) return;
+
+      const formData = new FormData();
+      formData.append("file", file);
+
+      resultBox.style.display = "block";
+      resultBox.innerHTML = "Analyzing image...";
+
+      try {
+        const res = await fetch("/predict", { method: "POST", body: formData });
+        const data = await res.json();
+        if (!res.ok) {
+          resultBox.innerHTML = `<strong>Error:</strong> ${data.error || "Prediction failed"}`;
+          return;
+        }
+        resultBox.innerHTML = `
+          <strong>Prediction:</strong> ${data.prediction}<br/>
+          <strong>Confidence:</strong> ${data.confidence}%<br/>
+          <small>Early Blight: ${data.probabilities["Tomato___Early_blight"]}% | Late Blight: ${data.probabilities["Tomato___Late_blight"]}%</small>
+        `;
+      } catch (err) {
+        resultBox.innerHTML = `<strong>Error:</strong> ${err.message}`;
+      }
+    });
+  </script>
 </body>
 </html>
